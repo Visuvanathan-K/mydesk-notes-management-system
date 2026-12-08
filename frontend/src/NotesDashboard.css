@@ -1,0 +1,736 @@
+.dashboard {
+    min-height: 100vh;
+    background: #f4f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e9e9f0;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #22233a;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logout-button {
+    padding: 10px 20px;
+    border: 1px solid #6258d9;
+    border-radius: 7px;
+    background: white;
+    color: #6258d9;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #f1f0ff;
+}
+
+.dashboard-content {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 25px;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.dashboard-eyebrow {
+    color: #6258d9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 10px;
+}
+
+.dashboard-heading h1 {
+    color: #22233a;
+    font-size: 34px;
+    margin: 0 0 10px;
+}
+
+.dashboard-subtitle {
+    color: #858697;
+    font-size: 14px;
+}
+
+/* Dashboard statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e9e9f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(20, 25, 50, 0.03);
+}
+
+.stat-card p {
+    margin: 0 0 12px;
+    color: #858697;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    margin: 0 0 8px;
+    color: #6258d9;
+    font-size: 32px;
+}
+
+.stat-card span {
+    color: #a0a1ad;
+    font-size: 12px;
+}
+
+/* Section headings */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #292a40;
+    font-size: 20px;
+}
+
+.section-heading>span {
+    color: #858697;
+    font-size: 12px;
+}
+
+/* Recently created notes */
+
+.recent-notes-section {
+    margin-bottom: 40px;
+}
+
+.recent-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.recent-note-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e9e9f0;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 25, 50, 0.03);
+}
+
+.recent-note-card h3 {
+    margin: 0 0 10px;
+    color: #292a40;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.recent-note-card .note-content {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0;
+}
+
+.recent-note-card .note-date {
+    margin-top: 15px;
+}
+
+/* Note editor */
+
+.note-editor {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e9e9f0;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(20, 25, 50, 0.03);
+}
+
+.note-editor h2 {
+    color: #292a40;
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.note-editor input,
+.note-editor textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e3ec;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #292a40;
+    background: #ffffff;
+    margin-bottom: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.note-editor input:focus,
+.note-editor textarea:focus {
+    border-color: #6258d9;
+    box-shadow: 0 0 0 3px rgba(98, 88, 217, 0.08);
+}
+
+.note-editor textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+.editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.save-button,
+.cancel-button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-button {
+    background: #6258d9;
+    border: 1px solid #6258d9;
+    color: white;
+}
+
+.save-button:hover {
+    background: #5147c2;
+}
+
+.cancel-button {
+    background: white;
+    border: 1px solid #dcdce7;
+    color: #626376;
+}
+
+/* My Notes section */
+
+.notes-section {
+    margin-top: 40px;
+}
+
+.notes-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.notes-toolbar input,
+.notes-toolbar select {
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid #e2e3ec;
+    border-radius: 8px;
+    background: white;
+    color: #292a40;
+    outline: none;
+    font-size: 13px;
+}
+
+.notes-toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.notes-toolbar select {
+    min-width: 145px;
+}
+
+.notes-toolbar input:focus,
+.notes-toolbar select:focus {
+    border-color: #6258d9;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.note-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e9e9f0;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px rgba(20, 25, 50, 0.03);
+}
+
+.note-card h3 {
+    color: #292a40;
+    font-size: 17px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.note-content {
+    color: #77788b;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note-date {
+    margin-top: 18px;
+    color: #a0a1ad;
+    font-size: 11px;
+}
+
+.note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #eeeeF3;
+}
+
+.note-actions button {
+    border: none;
+    background: transparent;
+    color: #6258d9;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.note-actions .delete-button {
+    color: #d94b5b;
+}
+
+/* Empty states and messages */
+
+.empty-notes {
+    padding: 45px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #d9d9e5;
+    border-radius: 10px;
+}
+
+.empty-notes h3 {
+    color: #292a40;
+    font-size: 17px;
+}
+
+.empty-notes p,
+.empty-message {
+    color: #858697;
+    font-size: 13px;
+}
+
+.dashboard-message {
+    margin-bottom: 15px;
+    color: #6258d9;
+    font-size: 13px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+    .dashboard-header {
+        padding: 0 20px;
+    }
+
+    .dashboard-content {
+        padding: 35px 18px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-toolbar {
+        flex-direction: column;
+    }
+
+    .notes-toolbar select {
+        width: 100%;
+    }
+
+    .note-editor {
+        padding: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+}
+
+/* Grid and List view toggle */
+
+.view-toggle {
+    display: flex;
+    height: 45px;
+    border: 1px solid #e2e3ec;
+    border-radius: 8px;
+    background: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.view-toggle button {
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: #77788b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.view-toggle button.active {
+    background: #6258d9;
+    color: #ffffff;
+}
+
+/* List layout */
+
+.notes-grid.notes-list {
+    grid-template-columns: 1fr;
+}
+
+.notes-list .note-card {
+    padding: 20px 24px;
+}
+
+/* Responsive toolbar */
+
+@media (max-width: 650px) {
+    .notes-toolbar {
+        flex-direction: column;
+    }
+
+    .view-toggle {
+        width: 100%;
+    }
+
+    .view-toggle button {
+        flex: 1;
+    }
+}
+
+/* Header actions */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-button,
+.back-button {
+    padding: 10px 18px;
+    border: 1px solid #d8dce5;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.account-button:hover,
+.back-button:hover {
+    background: #f3f4f6;
+}
+
+/* My Account page */
+.account-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 45px 30px;
+}
+
+.account-heading {
+    margin-bottom: 25px;
+}
+
+.account-heading h1 {
+    margin: 8px 0;
+}
+
+.account-card {
+    max-width: 650px;
+    margin-top: 25px;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.account-card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8eafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4545a5;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.profile-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-form label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.profile-details {
+    margin: 5px 0;
+    padding: 15px;
+    background: #f8f9fc;
+    border-radius: 8px;
+}
+
+.profile-details p {
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .header-actions {
+        gap: 6px;
+    }
+
+    .account-button,
+    .logout-button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .account-page {
+        padding: 25px 15px;
+    }
+
+    .account-card {
+        padding: 20px;
+    }
+}
+
+.photo-upload-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.photo-upload-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.photo-upload-form input[type="file"] {
+    max-width: 100%;
+    font-size: 13px;
+}
+
+/* Change Password */
+.change-password-section {
+    max-width: 650px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.change-password-section h2 {
+    margin-bottom: 8px;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.password-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.password-form label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.password-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8dce5;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.password-form input:focus {
+    outline: none;
+    border-color: #6257d9;
+}
+
+.password-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Profile photo crop modal */
+.crop-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.crop-modal-content {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.crop-modal-content h2 {
+    margin: 0 0 8px;
+}
+
+.crop-modal-content>p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.crop-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    background: #222;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.crop-zoom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.crop-zoom input {
+    width: 100%;
+    cursor: pointer;
+}
+
+.crop-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.crop-actions button {
+    padding: 10px 18px;
+}
+
+@media (max-width: 480px) {
+    .crop-modal-content {
+        padding: 16px;
+    }
+
+    .crop-container {
+        height: 260px;
+    }
+}
