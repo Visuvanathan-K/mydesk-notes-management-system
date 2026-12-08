@@ -33,6 +33,11 @@ class User(Base):
         nullable=True
     )
 
+    profile_photo_public_id: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
     is_active: Mapped[bool] = mapped_column(
         Boolean,
         default=True

@@ -9,12 +9,15 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
-    # Gmail SMTP settings
-    SMTP_HOST: str
-    SMTP_PORT: int = 587
-    SMTP_USER: str
-    SMTP_PASSWORD: str
-    MAIL_FROM: str
+    # Resend email settings
+    RESEND_API_KEY: str
+    MAIL_FROM: str = "MyDesk <onboarding@resend.dev>"# Resend email settings
+    RESEND_API_KEY: str
+    MAIL_FROM: str = "MyDesk <onboarding@resend.dev>"
+    # Cloudinary image storage
+    CLOUDINARY_CLOUD_NAME: str
+    CLOUDINARY_API_KEY: str
+    CLOUDINARY_API_SECRET: str
 
     # Frontend URL
     FRONTEND_URL: str = "http://localhost:5173"

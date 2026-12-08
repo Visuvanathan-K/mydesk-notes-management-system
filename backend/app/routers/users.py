@@ -1,8 +1,11 @@
 
+import logging
 from pathlib import Path
 from io import BytesIO
 from uuid import uuid4
-from app.core.security import hash_password, verify_password
+
+import cloudinary
+import cloudinary.uploader
 
 from fastapi import (
     APIRouter,
@@ -16,10 +19,11 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr, Field
 from PIL import Image, UnidentifiedImageError
 
-
 from app.database import get_db
 from app.models.user import User
 from app.core.dependencies import get_current_user
+from app.core.security import hash_password, verify_password
+from app.core.config import settings
 
 
 router = APIRouter(
@@ -27,9 +31,10 @@ router = APIRouter(
     tags=["User Profile"]
 )
 
-# Store uploaded images in backend/uploads
+logger = logging.getLogger(__name__)
+
+# Retained only to clean up profile photos uploaded by the old local-storage system.
 UPLOAD_DIR = Path(__file__).resolve().parents[2] / "uploads"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 MAX_FILE_SIZE = 2 * 1024 * 1024  # 2 MB
 
@@ -44,6 +49,7 @@ class ProfileUpdate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     email: EmailStr
 
+
 class ChangePassword(BaseModel):
     current_password: str
     new_password: str = Field(min_length=8)
@@ -54,7 +60,6 @@ class ChangePassword(BaseModel):
 def get_my_profile(
     current_user: User = Depends(get_current_user)
 ):
-    
     return {
         "id": current_user.id,
         "name": current_user.name,
@@ -97,7 +102,7 @@ def update_my_profile(
     }
 
 
-# Upload profile photo
+# Upload profile photo to Cloudinary
 @router.post("/me/profile-photo")
 async def upload_profile_photo(
     file: UploadFile = File(...),
@@ -134,7 +139,6 @@ async def upload_profile_photo(
     try:
         image = Image.open(BytesIO(contents))
         image.verify()
-
         image_format = image.format
 
     except (UnidentifiedImageError, OSError, ValueError):
@@ -149,18 +153,43 @@ async def upload_profile_photo(
             detail="Only JPG, PNG and WEBP images are allowed."
         )
 
-    extension = ALLOWED_FORMATS[image_format]
-    filename = f"{uuid4().hex}{extension}"
-    file_path = UPLOAD_DIR / filename
+    # Configure Cloudinary
+    cloudinary.config(
+        cloud_name=settings.CLOUDINARY_CLOUD_NAME,
+        api_key=settings.CLOUDINARY_API_KEY,
+        api_secret=settings.CLOUDINARY_API_SECRET,
+        secure=True
+    )
 
-    # Save the new image
-    file_path.write_bytes(contents)
-
-    # Remember the previous image
+    # Remember the previous photo
     old_photo = current_user.profile_photo
+    old_public_id = current_user.profile_photo_public_id
 
-    # Store the new image URL in the database
-    current_user.profile_photo = f"/uploads/{filename}"
+    # Upload the new image to Cloudinary
+    new_public_id = f"mydesk/profile_photos/{uuid4().hex}"
+
+    try:
+        upload_result = cloudinary.uploader.upload(
+            contents,
+            public_id=new_public_id,
+            overwrite=False,
+            resource_type="image"
+        )
+
+        new_photo_url = upload_result["secure_url"]
+        new_public_id = upload_result["public_id"]
+
+    except Exception:
+        logger.exception("Cloudinary profile photo upload failed")
+
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to upload profile photo. Please try again."
+        )
+
+    # Save Cloudinary URL and public ID in PostgreSQL
+    current_user.profile_photo = new_photo_url
+    current_user.profile_photo_public_id = new_public_id
 
     try:
         db.commit()
@@ -168,23 +197,49 @@ async def upload_profile_photo(
 
     except Exception:
         db.rollback()
-        file_path.unlink(missing_ok=True)
+
+        # Remove newly uploaded image if database update fails
+        try:
+            cloudinary.uploader.destroy(
+                new_public_id,
+                resource_type="image"
+            )
+        except Exception:
+            logger.exception("Failed to clean up new Cloudinary image")
+
         raise HTTPException(
             status_code=500,
             detail="Unable to update profile photo."
         )
 
-    # Delete the previous uploaded image after successful update
-    if old_photo:
-        old_path = UPLOAD_DIR / Path(old_photo).name
+    # Delete previous Cloudinary image only after successful database update
+    if old_public_id:
+        try:
+            cloudinary.uploader.destroy(
+                old_public_id,
+                resource_type="image"
+            )
+        except Exception:
+            logger.exception("Failed to delete previous Cloudinary image")
 
-        if old_path.parent == UPLOAD_DIR:
-            old_path.unlink(missing_ok=True)
+    # Clean up an old locally stored photo, if one exists
+    elif old_photo and old_photo.startswith("/uploads/"):
+        try:
+            old_path = (UPLOAD_DIR / Path(old_photo).name).resolve()
+
+            if old_path.parent == UPLOAD_DIR.resolve():
+                old_path.unlink(missing_ok=True)
+
+        except OSError:
+            logger.exception("Failed to delete previous local profile photo")
 
     return {
         "message": "Profile photo uploaded successfully.",
         "profile_photo": current_user.profile_photo,
     }
+
+
+# Change current user's password
 @router.put("/me/change-password")
 def change_password(
     password_data: ChangePassword,

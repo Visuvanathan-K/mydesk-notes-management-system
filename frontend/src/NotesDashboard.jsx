@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import Cropper from 'react-easy-crop'
 import './NotesDashboard.css'
 
-const API_URL = 'http://127.0.0.1:8000'
+const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 
 async function getCroppedImage(imageSrc, pixelCrop) {
@@ -615,7 +615,11 @@ function NotesDashboard({ token, onLogout }) {
                                         <img src={photoPreview} alt="Selected profile preview" />
                                     ) : profile.profile_photo ? (
                                         <img
-                                            src={`${API_URL}${profile.profile_photo}`}
+                                            src={
+                                                profile.profile_photo.startsWith('http')
+                                                    ? profile.profile_photo
+                                                    : `${API_URL}${profile.profile_photo}`
+                                            }
                                             alt="Profile"
                                         />
                                     ) : (
