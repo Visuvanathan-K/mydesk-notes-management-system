@@ -6,6 +6,7 @@ I built this project using React for the frontend, FastAPI for the backend, and 
 
 ## Live Application
 
+- **Live Link:** https://mydesk-frontend.vercel.app
 - **Frontend:** https://mydesk-frontend.vercel.app
 - **Backend API:** https://mydesk-api-yzog.onrender.com
 - **API Documentation:** https://mydesk-api-yzog.onrender.com/docs
